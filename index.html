@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ADITYA KANDALKAR // CV Engineer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg:#070A0E; --panel:#0D1117; --panel2:#111820;
+  --border:#1A2233; --border2:#243040;
+  --text:#8BA0B5; --text-dim:#3D5060; --heading:#E8F0F8;
+  --accent:#9FFF6B; --accent2:#00D4FF; --accent3:#FF6B6B; --accent4:#C084FC;
+  --mono:'JetBrains Mono',monospace; --display:'Space Grotesk',sans-serif; --body:'Inter',sans-serif;
+  --nav-h:64px; --r:6px; --t:0.3s ease;
+  --glow-green:0 0 20px rgba(159,255,107,0.3); --glow-cyan:0 0 20px rgba(0,212,255,0.3);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;cursor:none;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+
+/* CURSOR */
+#cursor-dot{position:fixed;pointer-events:none;z-index:9999;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);transition:transform .1s,opacity .2s;box-shadow:0 0 12px var(--accent),0 0 24px rgba(159,255,107,.4);}
+#cursor-ring{position:fixed;pointer-events:none;z-index:9998;width:32px;height:32px;border-radius:50%;border:1px solid rgba(159,255,107,.5);transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s;}
+#cursor-dot.clicking{transform:translate(-50%,-50%) scale(0.5);}
+#cursor-ring.hovering{width:50px;height:50px;border-color:var(--accent);}
+#cursor-trail{position:fixed;inset:0;pointer-events:none;z-index:9990;}
+
+/* CANVASES */
+#matrix-canvas,#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+#matrix-canvas{opacity:.04;}
+#particle-canvas{opacity:.5;}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(7,10,14,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:1000;transition:background var(--t);}
+#nav.scrolled{background:rgba(7,10,14,.97);}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;height:100%;display:flex;align-items:center;gap:2rem;}
+.nav-logo{font-family:var(--mono);font-size:.88rem;font-weight:600;color:var(--accent);margin-right:auto;letter-spacing:.03em;}
+.blink{animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.nav-links{display:flex;gap:.15rem;}
+.nav-links a{position:relative;font-family:var(--mono);font-size:.78rem;color:var(--text-dim);padding:.45rem .85rem;border-radius:var(--r);transition:color var(--t);letter-spacing:.03em;}
+.nav-links a::after{content:'';position:absolute;left:.85rem;right:.85rem;bottom:.28rem;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:center;transition:transform .25s cubic-bezier(.16,1,.3,1);box-shadow:0 0 8px rgba(159,255,107,.6);}
+.nav-links a:hover{color:var(--heading);}
+.nav-links a:hover::after{transform:scaleX(.6);}
+.nav-links a.active{color:var(--accent);}
+.nav-links a.active::after{transform:scaleX(1);}
+.btn-resume{font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--accent);border:1px solid var(--border2);padding:.42rem 1rem;border-radius:var(--r);transition:background var(--t),color var(--t),box-shadow var(--t),border-color var(--t);white-space:nowrap;}
+.btn-resume:hover{background:var(--accent);color:var(--bg);box-shadow:var(--glow-green);border-color:var(--accent);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--heading);border-radius:2px;}
+.mobile-menu{display:none;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--border);padding:1rem 2rem;gap:.25rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{padding:.6rem 0;font-size:.95rem;color:var(--text);border-bottom:1px solid var(--border);font-family:var(--mono);}
+.mobile-menu a:last-child{border:none;}
+.mob-resume{color:var(--accent)!important;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h) + 4rem) 2rem 5rem;max-width:1280px;margin:0 auto;position:relative;z-index:1;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.hero-eyebrow{font-family:var(--mono);color:var(--accent);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem;}
+.eyebrow-line{height:1px;width:40px;background:linear-gradient(90deg,var(--accent),transparent);}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulseDot 2s ease infinite;}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(159,255,107,.6);}50%{box-shadow:0 0 0 6px rgba(159,255,107,0);}}
+.hero-name{font-family:var(--display);font-size:clamp(3rem,6.5vw,5.5rem);font-weight:700;line-height:1.0;color:var(--heading);letter-spacing:-.04em;margin-bottom:.4rem;}
+.name-line{overflow:hidden;display:block;}
+.name-line span{display:block;animation:slideUpIn .8s cubic-bezier(.16,1,.3,1) forwards;opacity:0;}
+.name-line:nth-child(1) span{animation-delay:.2s;}
+.name-line:nth-child(2) span{animation-delay:.35s;}
+@keyframes slideUpIn{from{transform:translateY(100%);opacity:0;}to{transform:none;opacity:1;}}
+.name-outline{-webkit-text-stroke:1.5px var(--accent);color:transparent;}
+.hero-tag{font-family:var(--mono);font-size:.75rem;color:var(--accent2);letter-spacing:.08em;margin-bottom:1.5rem;opacity:0;animation:fadeInUp .7s ease .6s forwards;}
+.hero-tag span{color:var(--text-dim);}
+.hero-sub{font-size:1rem;line-height:1.75;max-width:480px;margin-bottom:2.5rem;opacity:0;animation:fadeInUp .7s ease .7s forwards;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem;opacity:0;animation:fadeInUp .7s ease .85s forwards;}
+.btn-primary{background:var(--accent);color:var(--bg);font-weight:700;font-size:.88rem;padding:.8rem 1.8rem;border-radius:var(--r);display:inline-flex;align-items:center;gap:.5rem;transition:box-shadow var(--t),transform var(--t);}
+.btn-primary:hover{box-shadow:var(--glow-green);transform:translateY(-2px);}
+.btn-ghost{border:1px solid var(--border2);color:var(--text);font-size:.88rem;padding:.8rem 1.8rem;border-radius:var(--r);transition:border-color var(--t),color var(--t),box-shadow var(--t);}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--heading);box-shadow:var(--glow-cyan);}
+.hero-stats{display:flex;gap:3rem;flex-wrap:wrap;opacity:0;animation:fadeInUp .7s ease 1s forwards;}
+.stat{display:flex;flex-direction:column;}
+.stat-num{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--heading);line-height:1;display:inline;}
+.stat-suffix{font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--accent);}
+.stat-label{color:var(--text-dim);font-size:.63rem;text-transform:uppercase;letter-spacing:.12em;margin-top:5px;font-family:var(--mono);}
+
+/* AVATAR */
+.hero-right{opacity:0;animation:fadeInUp .8s ease .5s forwards;display:flex;flex-direction:column;gap:1.5rem;align-items:center;}
+
+/* DETECTION PANEL */
+.detection-panel{position:relative;width:100%;aspect-ratio:16/10;background:var(--panel);border:1px solid var(--border2);border-radius:12px;overflow:hidden;font-family:var(--mono);}
+.hud-corner{position:absolute;width:20px;height:20px;border-color:var(--accent);border-style:solid;z-index:10;}
+.hud-corner.tl{top:14px;left:14px;border-width:2px 0 0 2px;}
+.hud-corner.tr{top:14px;right:14px;border-width:2px 2px 0 0;}
+.hud-corner.bl{bottom:14px;left:14px;border-width:0 0 2px 2px;}
+.hud-corner.br{bottom:14px;right:14px;border-width:0 2px 2px 0;}
+.panel-label{position:absolute;top:20px;left:42px;font-size:.6rem;color:var(--accent);letter-spacing:.12em;z-index:10;}
+.fps-counter{position:absolute;bottom:18px;right:16px;font-size:.6rem;color:var(--accent2);letter-spacing:.08em;z-index:10;}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:36px 36px;opacity:.35;z-index:1;}
+.scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);top:0;z-index:8;animation:scanDown 3s ease-in-out infinite;box-shadow:0 0 14px var(--accent2);}
+@keyframes scanDown{0%{top:0%;opacity:1;}90%{top:100%;opacity:.6;}100%{top:0%;opacity:0;}}
+.radar-sweep{position:absolute;width:50%;height:50%;top:25%;left:25%;z-index:3;pointer-events:none;}
+.radar-circle{position:absolute;inset:0;border:1px solid rgba(159,255,107,.12);border-radius:50%;}
+.radar-circle:nth-child(2){inset:15%;border-color:rgba(159,255,107,.08);}
+.radar-circle:nth-child(3){inset:30%;border-color:rgba(159,255,107,.06);}
+.radar-beam{position:absolute;top:50%;left:50%;width:50%;height:1px;transform-origin:left center;background:linear-gradient(90deg,rgba(159,255,107,.9),transparent);box-shadow:0 0 8px rgba(159,255,107,.3);animation:radarSpin 4s linear infinite;}
+@keyframes radarSpin{to{transform:rotate(360deg);}}
+.hud-metrics{position:absolute;top:20px;right:42px;font-size:.56rem;color:var(--text-dim);z-index:10;text-align:right;line-height:2;}
+.hud-metric-val{color:var(--accent2);}
+.crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;z-index:6;opacity:.3;}
+.crosshair::before,.crosshair::after{content:'';position:absolute;background:var(--accent2);}
+.crosshair::before{top:50%;left:0;right:0;height:1px;}
+.crosshair::after{left:50%;top:0;bottom:0;width:1px;}
+.detection-boxes{position:absolute;inset:0;z-index:5;}
+.det-box{position:absolute;border:1.5px solid;border-radius:2px;font-family:var(--mono);font-size:.6rem;opacity:0;transition:opacity .35s ease;}
+.det-box.visible{opacity:1;}
+.det-box .det-label{position:absolute;top:-20px;left:-1px;padding:2px 6px;font-size:.55rem;white-space:nowrap;font-family:var(--mono);}
+.det-box .det-conf{position:absolute;bottom:-19px;right:-1px;font-size:.53rem;opacity:.9;}
+
+/* GLITCH */
+.glitch{position:relative;}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;-webkit-text-stroke:inherit;color:inherit;}
+.glitch::before{color:var(--accent2);clip-path:polygon(0 0,100% 0,100% 35%,0 35%);transform:translate(-2px,0);animation:g1 5s infinite 3s;}
+.glitch::after{color:var(--accent3);clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);transform:translate(2px,0);animation:g2 5s infinite 3s;}
+@keyframes g1{0%,95%,100%{transform:translate(-2px,0);opacity:0;}96%{transform:translate(-4px,-2px);opacity:.7;}97%{transform:translate(2px,1px);opacity:.7;}98%{opacity:0;}}
+@keyframes g2{0%,95%,100%{transform:translate(2px,0);opacity:0;}96%{transform:translate(4px,2px);opacity:.7;}97%{transform:translate(-2px,-1px);opacity:.7;}98%{opacity:0;}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+/* SECTIONS */
+.section{padding:7rem 2rem;border-top:1px solid var(--border);position:relative;z-index:1;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-tag{font-family:var(--mono);color:var(--accent2);font-size:.65rem;letter-spacing:.14em;margin-bottom:1rem;text-transform:uppercase;display:flex;align-items:center;gap:.5rem;}
+.section-tag::before{content:'//';color:var(--text-dim);}
+.section-title{font-family:var(--display);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--heading);letter-spacing:-.03em;line-height:1.15;margin-bottom:3.5rem;}
+.section-title em{color:var(--accent);font-style:normal;}
+
+/* ABOUT GRID */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-text h2{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;color:var(--heading);line-height:1.2;margin-bottom:1.25rem;letter-spacing:-.03em;}
+.about-text p{margin-bottom:1rem;line-height:1.8;}
+.about-text .info-row{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.75rem;color:var(--text-dim);margin-bottom:.4rem;}
+.about-text .info-row span{color:var(--accent2);}
+.highlight-card{display:flex;gap:1rem;align-items:flex-start;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.3rem;margin-bottom:1rem;transition:border-color var(--t),transform var(--t),box-shadow var(--t);position:relative;overflow:hidden;}
+.highlight-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2));transform:scaleY(0);transform-origin:top;transition:transform .4s ease;}
+.highlight-card:hover{border-color:var(--border2);transform:translateX(4px);box-shadow:-4px 0 20px rgba(159,255,107,.1);}
+.highlight-card:hover::before{transform:scaleY(1);}
+.hl-icon{font-size:1.25rem;flex-shrink:0;}
+.highlight-card strong{display:block;font-size:.88rem;color:var(--heading);margin-bottom:.2rem;}
+.highlight-card p{font-size:.82rem;color:var(--text);line-height:1.55;margin:0;}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;position:relative;}
+.timeline::before{content:'';position:absolute;left:160px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--border) 10%,var(--border) 90%,transparent);}
+.tl-item{display:grid;grid-template-columns:160px 1fr;gap:2.5rem;padding:2.5rem 0;border-bottom:1px solid var(--border);position:relative;}
+.tl-item:last-child{border-bottom:none;}
+.tl-item::after{content:'';position:absolute;left:155px;top:2.9rem;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 10px var(--accent);z-index:2;transition:transform var(--t);}
+.tl-item:hover::after{transform:scale(1.4);}
+.tl-meta{display:flex;flex-direction:column;gap:.3rem;padding-top:.2rem;text-align:right;padding-right:2rem;}
+.tl-date{font-family:var(--mono);color:var(--accent);font-size:.63rem;letter-spacing:.06em;}
+.tl-loc{color:var(--text-dim);font-size:.63rem;font-family:var(--mono);}
+.tl-role{font-family:var(--display);font-size:1.02rem;font-weight:600;color:var(--heading);margin-bottom:.15rem;}
+.tl-company{font-family:var(--mono);font-size:.7rem;color:var(--accent2);margin-bottom:.9rem;letter-spacing:.06em;}
+.tl-bullets{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.9rem;}
+.tl-bullets li{font-size:.86rem;line-height:1.65;padding-left:1rem;position:relative;color:var(--text);}
+.tl-bullets li::before{content:'—';position:absolute;left:0;color:var(--accent);font-weight:700;}
+.tl-tags,.proj-tech{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{font-family:var(--mono);font-size:.6rem;padding:3px 8px;border:1px solid var(--border2);border-radius:3px;color:var(--text-dim);letter-spacing:.05em;text-transform:uppercase;}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+.project-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.75rem;display:flex;flex-direction:column;gap:.75rem;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;will-change:transform;}
+.project-card::before{content:'';position:absolute;inset:0;opacity:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(159,255,107,.08) 0%,transparent 60%);transition:opacity .4s;pointer-events:none;z-index:0;}
+.project-card:hover::before{opacity:1;}
+.project-card:hover{border-color:var(--border2);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.project-card.featured{border-color:rgba(159,255,107,.3);grid-column:1/-1;background:linear-gradient(135deg,var(--panel) 0%,#0d1a0a 100%);}
+.project-card.featured:hover{border-color:var(--accent);box-shadow:0 0 40px rgba(159,255,107,.1);}
+.project-card>*{position:relative;z-index:1;}
+.proj-status{font-family:var(--mono);font-size:.6rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;}
+.project-card h3{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--heading);line-height:1.3;}
+.project-card p{font-size:.86rem;line-height:1.7;flex:1;}
+.proj-metrics{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.metric{font-family:var(--mono);font-size:.7rem;color:var(--text-dim);}
+.metric strong{color:var(--accent);font-size:.95rem;font-family:var(--display);}
+.proj-bar{height:2px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:.25rem;}
+.proj-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.16,1,.3,1);}
+.project-card:hover .proj-bar-fill{transform:scaleX(1);}
+.proj-img{width:100%;height:160px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel2);margin-bottom:.25rem;position:relative;}
+.proj-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(0.85) contrast(1.05);transition:transform .5s ease,filter .5s ease;}
+.proj-img svg{width:100%;height:100%;display:block;transition:transform .5s ease;}
+.project-card:hover .proj-img svg{transform:scale(1.03);}
+.project-card:hover .proj-img img{transform:scale(1.04);filter:saturate(1) contrast(1.1);}
+.proj-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,14,0) 62%,rgba(7,10,14,.85) 100%);pointer-events:none;}
+.proj-img-tag{position:absolute;bottom:10px;left:12px;z-index:2;font-family:var(--mono);font-size:.6rem;color:var(--heading);letter-spacing:.08em;text-shadow:0 1px 4px rgba(0,0,0,.8);}
+.proj-img-svg{background:#0A0F16;}
+
+/* PUBLICATIONS */
+.pub-list{display:flex;flex-direction:column;gap:0;}
+.pub-item{display:flex;align-items:flex-start;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--border);transition:all var(--t);position:relative;}
+.pub-item:first-child{border-top:1px solid var(--border);}
+.pub-item::before{content:'';position:absolute;left:-1rem;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .3s ease;}
+.pub-item:hover{background:var(--panel);padding:1.4rem 1rem;margin:0 -1rem;border-radius:var(--r);}
+.pub-item:hover::before{transform:scaleY(1);}
+.pub-badge{flex-shrink:0;width:130px;padding:3px 8px;border-radius:3px;font-family:var(--mono);font-size:.58rem;text-align:center;letter-spacing:.07em;border:1px solid;margin-top:4px;}
+.pub-badge.published{color:var(--accent);border-color:var(--accent);background:rgba(159,255,107,.06);}
+.pub-badge.submitted{color:var(--accent2);border-color:var(--accent2);background:rgba(0,212,255,.06);}
+.pub-badge.review{color:#FFB347;border-color:#FFB347;background:rgba(255,179,71,.06);}
+.pub-badge.progress{color:var(--text-dim);border-color:var(--border2);}
+.pub-badge.patent{color:var(--accent4);border-color:var(--accent4);background:rgba(192,132,252,.06);}
+.pub-badge.copyright{color:#FB7185;border-color:#FB7185;background:rgba(251,113,133,.06);}
+.pub-body h4{font-size:.9rem;color:var(--heading);font-weight:500;line-height:1.4;margin-bottom:.3rem;}
+.pub-venue{font-family:var(--mono);color:var(--text-dim);font-size:.63rem;letter-spacing:.05em;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+.skill-group{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:border-color var(--t);}
+.skill-group:hover{border-color:var(--border2);}
+.sg-label{font-family:var(--mono);font-size:.63rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;}
+.sg-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.skill-tag{font-size:.78rem;padding:4px 11px;border:1px solid var(--border2);border-radius:4px;color:var(--text);background:var(--panel2);transition:border-color var(--t),color var(--t),transform var(--t);}
+.skill-tag.core{border-color:rgba(159,255,107,.25);color:var(--heading);background:rgba(159,255,107,.05);}
+.skill-tag:hover{border-color:var(--accent);color:var(--heading);transform:translateY(-1px);}
+
+/* ACHIEVEMENTS */
+.achievements{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1.75rem 2rem;}
+.ach-label{font-family:var(--mono);color:var(--text-dim);font-size:.63rem;letter-spacing:.12em;margin-bottom:1.25rem;}
+.ach-list{display:flex;flex-direction:column;gap:.9rem;}
+.ach-item{display:flex;align-items:flex-start;gap:1rem;font-size:.87rem;line-height:1.5;}
+.ach-badge{flex-shrink:0;font-family:var(--mono);font-size:.6rem;color:var(--accent);white-space:nowrap;padding-top:3px;}
+
+/* CERTIFICATIONS */
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:2rem;}
+.cert-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:1rem;transition:border-color var(--t),transform var(--t);display:flex;flex-direction:column;gap:.4rem;}
+.cert-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.cert-icon{font-size:1.3rem;}
+.cert-name{font-size:.8rem;color:var(--heading);font-weight:500;line-height:1.35;}
+.cert-issuer{font-family:var(--mono);font-size:.6rem;color:var(--text-dim);letter-spacing:.04em;}
+
+/* CONTACT TERMINAL */
+#contact{padding:7rem 2rem 5rem;border-top:1px solid var(--border);position:relative;z-index:1;}
+.contact-inner{max-width:900px;margin:0 auto;}
+.contact-title{font-family:var(--display);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--heading);letter-spacing:-.03em;margin-bottom:1rem;text-align:center;}
+.contact-title em{color:var(--accent);font-style:normal;}
+.contact-sub{max-width:540px;margin:0 auto 3rem;font-size:1rem;line-height:1.75;text-align:center;}
+.terminal-block{background:var(--panel);border:1px solid var(--border2);border-radius:12px;overflow:hidden;margin-bottom:2.5rem;box-shadow:0 40px 80px rgba(0,0,0,.5);}
+.terminal-bar{background:var(--panel2);border-bottom:1px solid var(--border);padding:.8rem 1rem;display:flex;align-items:center;gap:.5rem;}
+.term-dot{width:10px;height:10px;border-radius:50%;}
+.term-dot.red{background:#FF5F57;} .term-dot.yellow{background:#FFBD2E;} .term-dot.green{background:#27C93F;}
+.terminal-bar-title{font-family:var(--mono);font-size:.65rem;color:var(--text-dim);margin:0 auto;}
+.terminal-body{padding:1.5rem 1.75rem;font-family:var(--mono);font-size:.8rem;line-height:2;}
+.term-line{display:flex;gap:.75rem;}
+.term-prompt{color:var(--accent);flex-shrink:0;}
+.term-cmd{color:var(--heading);}
+.term-output{color:var(--text);padding-left:1.2rem;}
+.term-link{color:var(--accent2);transition:color var(--t);}
+.term-link:hover{color:var(--heading);}
+.term-cursor{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 1s step-end infinite;margin-left:2px;}
+.contact-links{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;}
+.contact-link{display:flex;align-items:center;gap:.85rem;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;transition:border-color var(--t),transform var(--t),box-shadow var(--t);}
+.contact-link:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.3),var(--glow-green);}
+.cl-icon{font-size:1.2rem;flex-shrink:0;}
+.cl-label{color:var(--text-dim);font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;}
+.cl-val{color:var(--heading);font-size:.8rem;font-weight:500;}
+
+/* FOOTER */
+footer{padding:2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto;color:var(--text-dim);font-family:var(--mono);font-size:.65rem;flex-wrap:wrap;gap:.5rem;position:relative;z-index:1;}
+.footer-logo{color:var(--accent);}
+
+/* REVEAL */
+.reveal{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal.pending{opacity:0;transform:translateY(28px);}
+.reveal.pending.visible{opacity:1!important;transform:none!important;}
+.reveal-stagger>*{opacity:0;transform:translateY(20px);}
+.reveal-stagger.visible>*:nth-child(1){animation:fadeInUp .6s ease .05s forwards;}
+.reveal-stagger.visible>*:nth-child(2){animation:fadeInUp .6s ease .15s forwards;}
+.reveal-stagger.visible>*:nth-child(3){animation:fadeInUp .6s ease .25s forwards;}
+.reveal-stagger.visible>*:nth-child(4){animation:fadeInUp .6s ease .35s forwards;}
+.reveal-stagger.visible>*:nth-child(5){animation:fadeInUp .6s ease .45s forwards;}
+.reveal-stagger.visible>*:nth-child(6){animation:fadeInUp .6s ease .55s forwards;}
+
+/* SCROLL RING */
+#scroll-ring{position:fixed;bottom:2rem;right:2rem;z-index:500;width:44px;height:44px;}
+#scroll-ring svg{transform:rotate(-90deg);}
+#scroll-top-btn{position:absolute;inset:0;background:var(--panel);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.6rem;color:var(--text-dim);cursor:none;transition:border-color var(--t),color var(--t);}
+#scroll-top-btn:hover{border-color:var(--accent);color:var(--accent);}
+#load-bar{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:9999;transition:width .3s ease;box-shadow:0 0 8px var(--accent);}
+.crt-overlay{position:fixed;inset:0;z-index:9980;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0px,rgba(0,0,0,.025) 1px,transparent 1px,transparent 2px);}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-right{order:-1;}
+  .about-grid,.projects-grid,.skills-grid{grid-template-columns:1fr;}
+  .project-card.featured{grid-column:auto;}
+  .contact-links{grid-template-columns:1fr 1fr;}
+  .certs-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .nav-links,.btn-resume{display:none;}
+  .hamburger{display:flex;}
+  #scroll-ring{display:none;}
+}
+@media(max-width:640px){
+  .hero-stats{gap:1.5rem;}
+  .timeline::before{display:none;}
+  .tl-item{grid-template-columns:1fr;gap:.75rem;}
+  .tl-item::after{display:none;}
+  .tl-meta{text-align:left;padding-right:0;flex-direction:row;gap:.75rem;}
+  .contact-links,.certs-grid{grid-template-columns:1fr;}
+  .pub-item{flex-direction:column;gap:.75rem;}
+  .pub-badge{width:auto;align-self:flex-start;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}body{cursor:auto;}#cursor-dot,#cursor-ring,.crt-overlay,.scan-line,.radar-sweep{display:none;}}
+</style>
+</head>
+<body>
+<div class="crt-overlay"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div id="cursor-trail"></div>
+<div id="load-bar" style="width:0%"></div>
+<canvas id="matrix-canvas"></canvas>
+<canvas id="particle-canvas"></canvas>
+<div id="scroll-ring">
+  <svg width="44" height="44" viewBox="0 0 44 44">
+    <circle cx="22" cy="22" r="19" fill="none" stroke="#1A2233" stroke-width="2"/>
+    <circle id="scroll-ring-circle" cx="22" cy="22" r="19" fill="none" stroke="#9FFF6B" stroke-width="2" stroke-dasharray="119.4" stroke-dashoffset="119.4" stroke-linecap="round"/>
+  </svg>
+  <button id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</div>
+
+<!-- NAV -->
+<header id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo"><span style="color:var(--text-dim)">[</span> AK.OBJ <span style="color:var(--text-dim)">]</span><span class="blink">_</span></div>
+    <nav class="nav-links">
+      <a href="#about">about</a>
+      <a href="#experience">xp</a>
+      <a href="#projects">projects</a>
+      <a href="#publications">pub</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <a class="btn-resume" href="#">./resume.pdf</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+  <a href="#publications">Publications</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a class="mob-resume" href="#">Resume ↗</a>
+</div>
+
+<!-- HERO -->
+<main id="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="status-dot"></div>
+        <div class="eyebrow-line"></div>
+        CV Engineer · Industrial AI · Published Researcher
+      </div>
+      <h1 class="hero-name">
+        <span class="name-line"><span>Aditya</span></span>
+        <span class="name-line"><span class="name-outline glitch" data-text="Kandalkar">Kandalkar</span></span>
+      </h1>
+      <div class="hero-tag"><span>// </span>B.Tech IT · CGPA 8.31/10 · <span>Sanjivani College of Engineering</span></div>
+      <p class="hero-sub">Building <em style="color:var(--accent)">end-to-end CV pipelines</em> deployed on real assembly lines — 14-class industrial toolkit inspection, socket orientation detection, and surgical AI research across India &amp; Taiwan.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#projects">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13,17 18,12 13,7"/><polyline points="6,17 11,12 6,7"/></svg>
+          View Projects
+        </a>
+        <a class="btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div><span class="stat-num" data-target="14">0</span><span class="stat-suffix">+</span></div><div class="stat-label">Class Detection</div></div>
+        <div class="stat"><div><span class="stat-num" data-target="40">0</span><span class="stat-suffix">%</span></div><div class="stat-label">Inspection Saved</div></div>
+        <div class="stat"><div><span class="stat-num" data-target="7">0</span><span class="stat-suffix">+</span></div><div class="stat-label">Publications</div></div>
+        <div class="stat"><div><span class="stat-num" data-target="831" data-decimal="true">0.00</span><span class="stat-suffix"></span></div><div class="stat-label">CGPA / 10</div></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Detection HUD -->
+      <div class="detection-panel" id="detection-panel" style="width:100%;">
+        <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+        <div class="panel-label">LIVE_INFERENCE // Toolkit-14</div>
+        <div class="hud-metrics">
+          <div>FPS: <span class="hud-metric-val" id="fps-val">38</span></div>
+          <div>CONF: <span class="hud-metric-val" id="conf-val">0.94</span></div>
+          <div>CLASS: <span class="hud-metric-val" id="obj-val">6</span></div>
+          <div>LAT: <span class="hud-metric-val" id="lat-val">18ms</span></div>
+        </div>
+        <div class="fps-counter" id="fps-counter">38.2 FPS ■</div>
+        <div class="grid-overlay"></div>
+        <div class="scan-line"></div>
+        <div class="radar-sweep">
+          <div class="radar-circle"></div><div class="radar-circle"></div><div class="radar-circle"></div>
+          <div class="radar-beam"></div>
+        </div>
+        <div class="crosshair"></div>
+        <div class="detection-boxes" id="detection-boxes"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="section-tag reveal">about_me</div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <h2>Industrial AI meets <em style="color:var(--accent)">Real Lines</em></h2>
+        <p>Final-year B.Tech IT student with hands-on international research experience at <strong style="color:var(--heading)">National Chung Cheng University, Taiwan</strong>, and a live industrial AI deployment at <strong style="color:var(--heading)">Redai Precision Tools</strong>.</p>
+        <p>Published Q2 research author specialised in end-to-end computer vision pipelines, deep learning model development, and industrial automation — with <em style="color:var(--accent)">14-class toolkit inspection systems</em> deployed on real assembly lines.</p>
+        <p>Seeking Computer Vision / ML Engineer roles where international research depth and production CV experience drive value.</p>
+        <div style="margin-top:1.25rem;">
+          <div class="info-row">📍 <span>Maharashtra, India</span></div>
+          <div class="info-row">🎓 <span>Sanjivani College of Engineering, Kopargaon</span></div>
+          <div class="info-row">📅 <span>Expected Graduation: June 2026</span></div>
+          <div class="info-row">📞 <span>+91 9623164561</span></div>
+          <div class="info-row">🌐 <span>International Research: Taiwan (CCU + Redai)</span></div>
+        </div>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="hl-icon">🔬</div>
+          <div><strong>International Research</strong><p>Dual internships at National Chung Cheng University &amp; Redai Precision Tools, Taiwan — bridging academic research and factory-floor deployment.</p></div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">🏭</div>
+          <div><strong>Live Industrial Deployment</strong><p>14-class CV system running on real assembly lines, reducing manual inspection time by 40% and improving defect detection consistency.</p></div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">📄</div>
+          <div><strong>Published Q2 Author</strong><p>Peer-reviewed publications in biomedical imaging AI, cybersecurity, and industrial computer vision. Patent granted for smart monitoring system.</p></div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">🛡️</div>
+          <div><strong>Dual Expertise: CV + Security</strong><p>Rare combination of computer vision engineering and cybersecurity — building AI pipelines that are both accurate and adversarially robust.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="section-inner">
+    <div class="section-tag reveal">experience</div>
+    <h2 class="section-title reveal">Career <em>Timeline</em></h2>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">
+          <span class="tl-date">JUN – NOV 2025</span>
+          <span class="tl-loc">🇹🇼 Taiwan</span>
+        </div>
+        <div>
+          <div class="tl-role">Part-Time R&amp;D Intern — Computer Vision</div>
+          <div class="tl-company">Redai Precision Tools · Taiwan</div>
+          <ul class="tl-bullets">
+            <li>Architected a <strong style="color:var(--heading)">14-class industrial toolkit detection system</strong> using CNNs, MobileNetV2, and segmentation models deployed live on assembly lines — cutting manual inspection time by <strong style="color:var(--accent)">~40%</strong>.</li>
+            <li>Designed Socket Orientation Detection model (MobileNetV2 + image preprocessing) achieving reliable classification across <strong style="color:var(--heading)">6 socket classes</strong> under variable lighting.</li>
+            <li>Built Socket Side-Hole Detection pipeline using object detection and segmentation to identify structural irregularities in precision tools.</li>
+            <li>Engineered CV pipelines for <strong style="color:var(--heading)">diameter measurement, depth estimation, and defect identification</strong> — enabling real-time tool recognition in production environments.</li>
+            <li>Co-authored peer-reviewed paper: <em style="color:var(--accent2)">Deep Learning–Based Toolkit Inspection: Object Detection and Segmentation in Assembly Lines: Part II</em> (Submitted).</li>
+          </ul>
+          <div class="tl-tags">
+            <span class="tag">CNNs</span><span class="tag">MobileNetV2</span><span class="tag">OpenCV</span><span class="tag">YOLO</span><span class="tag">Segmentation</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">
+          <span class="tl-date">JUN – NOV 2025</span>
+          <span class="tl-loc">🇹🇼 Taiwan</span>
+        </div>
+        <div>
+          <div class="tl-role">Research Intern — ML &amp; Computer Vision</div>
+          <div class="tl-company">National Chung Cheng University (CCU) · Taiwan</div>
+          <ul class="tl-bullets">
+            <li>Researched redundant image deletion using <strong style="color:var(--heading)">ML-based feature descriptors</strong>, reducing dataset redundancy to improve downstream CV model accuracy.</li>
+            <li>Contributed to study on <strong style="color:var(--heading)">Generative AI in Biomedical Imaging</strong>, analyzing LLM and AI-assisted writing impact on scientific publishing — <em style="color:var(--accent)">Published Q2</em>.</li>
+            <li>Assisted cybersecurity analysis on ransomware exploiting application-level vulnerabilities — responsible for dataset prep, feature engineering, and technical writing.</li>
+            <li>Won <strong style="color:var(--heading)">Hyperspectral Imaging Competition</strong> conducted by CCU in collaboration with Sanjivani University.</li>
+          </ul>
+          <div class="tl-tags">
+            <span class="tag">ML</span><span class="tag">Feature Engineering</span><span class="tag">LLMs</span><span class="tag">Biomedical AI</span><span class="tag">Cybersecurity</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-inner">
+    <div class="section-tag reveal">projects</div>
+    <h2 class="section-title reveal">What I've <em>Built</em></h2>
+    <div class="projects-grid reveal-stagger">
+
+      <div class="project-card featured">
+        <div class="proj-status">★ FEATURED · LIVE DEPLOYMENT</div>
+        <h3>Industrial Toolkit Inspection System — Redai Taiwan</h3>
+        <div class="proj-img proj-img-svg">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;" role="img">
+            <title>14-class toolkit detection on a conveyor line</title>
+            <rect width="400" height="160" fill="#0A0F16"/>
+            <g opacity="0.4" stroke="#1A2233" stroke-width="1">
+              <line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="120" x2="400" y2="120"/>
+            </g>
+            <rect x="20" y="118" width="360" height="6" fill="#1A2233"/>
+            <circle cx="30" cy="121" r="3" fill="#243040"/><circle cx="370" cy="121" r="3" fill="#243040"/>
+            <g stroke="#243040" stroke-width="1">
+              <line x1="60" y1="118" x2="60" y2="124"/><line x1="100" y1="118" x2="100" y2="124"/>
+              <line x1="140" y1="118" x2="140" y2="124"/><line x1="180" y1="118" x2="180" y2="124"/>
+              <line x1="220" y1="118" x2="220" y2="124"/><line x1="260" y1="118" x2="260" y2="124"/>
+              <line x1="300" y1="118" x2="300" y2="124"/><line x1="340" y1="118" x2="340" y2="124"/>
+            </g>
+            <g transform="translate(90,84) rotate(-15)">
+              <rect x="0" y="0" width="46" height="10" rx="3" fill="#8BA0B5"/>
+              <circle cx="6" cy="5" r="7" fill="none" stroke="#8BA0B5" stroke-width="3"/>
+            </g>
+            <rect x="78" y="68" width="68" height="44" rx="3" fill="none" stroke="#9FFF6B" stroke-width="1.5"/>
+            <text x="80" y="64" fill="#9FFF6B" font-family="monospace" font-size="8">SOCKET_ORI 0.94</text>
+            <g transform="translate(195,90)">
+              <rect x="0" y="0" width="40" height="22" rx="2" fill="#8BA0B5"/>
+              <circle cx="32" cy="11" r="4" fill="#0A0F16"/>
+            </g>
+            <rect x="186" y="78" width="58" height="44" rx="3" fill="none" stroke="#00D4FF" stroke-width="1.5"/>
+            <text x="188" y="74" fill="#00D4FF" font-family="monospace" font-size="8">SIDE_HOLE 0.91</text>
+            <g transform="translate(290,86) rotate(8)">
+              <rect x="0" y="0" width="50" height="14" rx="4" fill="#8BA0B5"/>
+            </g>
+            <rect x="278" y="74" width="74" height="40" rx="3" fill="none" stroke="#FFB347" stroke-width="1.5"/>
+            <text x="280" y="70" fill="#FFB347" font-family="monospace" font-size="8">DIAMETER 0.88</text>
+            <g stroke="#3D5060" stroke-width="0.6" stroke-dasharray="2,3" opacity="0.5">
+              <line x1="200" y1="0" x2="200" y2="160"/>
+            </g>
+            <text x="208" y="14" fill="#3D5060" font-family="monospace" font-size="7">INFERENCE ZONE</text>
+            <text x="20" y="20" fill="#9FFF6B" font-family="monospace" font-size="8">MobileNetV2 + YOLO seg</text>
+            <text x="20" y="148" fill="#3D5060" font-family="monospace" font-size="7">14 classes · 28ms latency · live on assembly line</text>
+          </svg>
+          <div class="proj-img-tag">14-CLASS DETECTION · ASSEMBLY LINE</div>
+        </div>
+        <p>Real-time industrial inspection application with 14-class detection: diameter measurement, depth estimation, side-hole detection, socket orientation. Multi-stage pipelines using CNNs, MobileNetV2, and segmentation models — reliable under diverse tool shapes and variable lighting on live production lines.</p>
+        <div class="proj-bar"><div class="proj-bar-fill"></div></div>
+        <div class="proj-metrics">
+          <div class="metric"><strong>14</strong><br>Classes</div>
+          <div class="metric"><strong>~40%</strong><br>Time Saved</div>
+          <div class="metric"><strong>6</strong><br>Socket Classes</div>
+          <div class="metric"><strong>Live</strong><br>Deployed</div>
+        </div>
+        <div class="proj-tech"><span class="tag">CNNs</span><span class="tag">MobileNetV2</span><span class="tag">Segmentation</span><span class="tag">OpenCV</span><span class="tag">YOLO</span><span class="tag">PyTorch</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-status">TOOL · VS CODE EXTENSION</div>
+        <h3>VS Code Security Extension — Vulnerability Prevention</h3>
+        <div class="proj-img proj-img-svg">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;" role="img">
+            <title>VS Code extension flagging vulnerabilities in real time</title>
+            <rect width="400" height="160" fill="#0A0F16"/>
+            <rect x="20" y="18" width="360" height="20" rx="3" fill="#111820"/>
+            <circle cx="32" cy="28" r="4" fill="#FF5F57"/><circle cx="46" cy="28" r="4" fill="#FFBD2E"/><circle cx="60" cy="28" r="4" fill="#27C93F"/>
+            <text x="180" y="32" fill="#3D5060" font-family="monospace" font-size="7">secure_handler.py</text>
+            <rect x="20" y="38" width="360" height="100" fill="#0D1117"/>
+            <text x="32" y="56" font-family="monospace" font-size="8"><tspan fill="#C084FC">def </tspan><tspan fill="#00D4FF">handle_request</tspan><tspan fill="#8BA0B5">(req):</tspan></text>
+            <text x="44" y="70" font-family="monospace" font-size="8"><tspan fill="#8BA0B5">query = req.</tspan><tspan fill="#00D4FF">get</tspan><tspan fill="#8BA0B5">(</tspan><tspan fill="#FFB347">'q'</tspan><tspan fill="#8BA0B5">)</tspan></text>
+            <rect x="40" y="76" width="220" height="14" rx="2" fill="#FF6B6B" opacity="0.12"/>
+            <text x="44" y="86" font-family="monospace" font-size="8"><tspan fill="#8BA0B5">db.execute(</tspan><tspan fill="#FFB347">f"SELECT * WHERE id={query}"</tspan><tspan fill="#8BA0B5">)</tspan></text>
+            <circle cx="265" cy="83" r="5" fill="#FF6B6B"/>
+            <text x="261" y="86" fill="#0A0F16" font-family="monospace" font-size="7" text-anchor="middle">!</text>
+            <text x="44" y="100" font-family="monospace" font-size="8"><tspan fill="#8BA0B5">return </tspan><tspan fill="#9FFF6B">render</tspan><tspan fill="#8BA0B5">(result)</tspan></text>
+            <g transform="translate(285,73)">
+              <rect width="84" height="38" rx="4" fill="#160a0a" stroke="#FF6B6B" stroke-width="1"/>
+              <text x="6" y="13" fill="#FF6B6B" font-family="monospace" font-size="6.5">SQL INJECTION</text>
+              <text x="6" y="24" fill="#3D5060" font-family="monospace" font-size="6">Bandit · CWE-89</text>
+              <text x="6" y="34" fill="#9FFF6B" font-family="monospace" font-size="6">AI fix available →</text>
+            </g>
+            <line x1="265" y1="83" x2="285" y2="83" stroke="#FF6B6B" stroke-width="0.6" stroke-dasharray="2,2"/>
+            <text x="20" y="152" fill="#3D5060" font-family="monospace" font-size="7">Bandit · SonarQube · OWASP ZAP · Snyk — unified in one pass</text>
+          </svg>
+          <div class="proj-img-tag">REAL-TIME VULNERABILITY DETECTION</div>
+        </div>
+        <p>Integrates Bandit, SonarQube, OWASP ZAP, and Snyk for real-time vulnerability detection. AI-driven auto-fixes via Python code analysis engine for Secure SDLC workflows.</p>
+        <div class="proj-bar"><div class="proj-bar-fill"></div></div>
+        <div class="proj-metrics">
+          <div class="metric"><strong>4</strong><br>Tools Unified</div>
+          <div class="metric"><strong>AI</strong><br>Auto-Fix</div>
+        </div>
+        <div class="proj-tech"><span class="tag">Bandit</span><span class="tag">SonarQube</span><span class="tag">OWASP ZAP</span><span class="tag">Snyk</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-status">OPEN SOURCE</div>
+        <h3>Phishing Site Detection &amp; Auto-Reporting Pipeline</h3>
+        <div class="proj-img proj-img-svg">
+          <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+            <rect width="400" height="140" fill="#0A0F16"/>
+            <g opacity="0.5" stroke="#1A2233" stroke-width="1">
+              <line x1="0" y1="35" x2="400" y2="35"/><line x1="0" y1="70" x2="400" y2="70"/><line x1="0" y1="105" x2="400" y2="105"/>
+            </g>
+            <circle cx="80" cy="70" r="26" fill="none" stroke="#FF6B6B" stroke-width="1.5" opacity="0.6"/>
+            <path d="M80,52 L94,59 L94,76 Q94,90 80,98 Q66,90 66,76 L66,59 Z" fill="rgba(255,107,107,0.08)" stroke="#FF6B6B" stroke-width="1.5"/>
+            <text x="58" y="120" fill="#FF6B6B" font-family="monospace" font-size="8">THREAT_SCAN</text>
+            <g stroke="#00D4FF" stroke-width="1" opacity="0.5">
+              <path d="M160,40 L160,100" stroke-dasharray="2,3"/>
+              <path d="M200,40 L200,100" stroke-dasharray="2,3"/>
+              <path d="M240,40 L240,100" stroke-dasharray="2,3"/>
+            </g>
+            <circle cx="160" cy="55" r="4" fill="#00D4FF"/><circle cx="200" cy="80" r="4" fill="#9FFF6B"/><circle cx="240" cy="60" r="4" fill="#00D4FF"/>
+            <text x="155" y="118" fill="#00D4FF" font-family="monospace" font-size="7.5">DNS · WHOIS · CERT</text>
+            <g transform="translate(300,70)">
+              <circle r="32" fill="none" stroke="#9FFF6B" stroke-width="1.2" opacity="0.5"/>
+              <path d="M-12,-2 L-4,8 L14,-12" stroke="#9FFF6B" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="270" y="118" fill="#9FFF6B" font-family="monospace" font-size="7.5">AUTO-REPORT</text>
+          </svg>
+          <div class="proj-img-tag">AI SECURITY PIPELINE</div>
+        </div>
+        <p>AI-powered multi-stage pipeline using DNSTwist, WHOIS, certificate analysis, and content similarity scoring — with automated multi-platform threat reporting for instant neutralisation.</p>
+        <div class="proj-bar"><div class="proj-bar-fill"></div></div>
+        <div class="proj-metrics">
+          <div class="metric"><strong>Multi</strong><br>Stage</div>
+          <div class="metric"><strong>Auto</strong><br>Reporting</div>
+        </div>
+        <div class="proj-tech"><span class="tag">Python</span><span class="tag">DNSTwist</span><span class="tag">WHOIS</span><span class="tag">NLP</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-status">PUBLISHED · Q2</div>
+        <h3>Generative AI &amp; Scientific Authorship in Biomedical Imaging</h3>
+        <div class="proj-img proj-img-svg">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;" role="img">
+            <title>Generative AI analysis of biomedical imaging manuscripts</title>
+            <rect width="400" height="160" fill="#0A0F16"/>
+            <g transform="translate(38,30)">
+              <rect width="78" height="100" rx="4" fill="#111820" stroke="#243040" stroke-width="1"/>
+              <line x1="12" y1="18" x2="66" y2="18" stroke="#3D5060" stroke-width="2"/>
+              <line x1="12" y1="30" x2="66" y2="30" stroke="#243040" stroke-width="1.5"/>
+              <line x1="12" y1="40" x2="58" y2="40" stroke="#243040" stroke-width="1.5"/>
+              <line x1="12" y1="56" x2="66" y2="56" stroke="#243040" stroke-width="1.5"/>
+              <line x1="12" y1="66" x2="50" y2="66" stroke="#243040" stroke-width="1.5"/>
+              <line x1="12" y1="82" x2="66" y2="82" stroke="#243040" stroke-width="1.5"/>
+            </g>
+            <text x="40" y="146" fill="#3D5060" font-family="monospace" font-size="7">MANUSCRIPTS</text>
+            <g stroke="#C084FC" stroke-width="1" opacity="0.6">
+              <line x1="124" y1="55" x2="172" y2="55"/>
+              <line x1="124" y1="75" x2="172" y2="75"/>
+              <line x1="124" y1="95" x2="172" y2="95"/>
+            </g>
+            <g transform="translate(176,40)">
+              <rect width="86" height="80" rx="6" fill="#0d0a1a" stroke="#C084FC" stroke-width="1.5"/>
+              <circle cx="22" cy="22" r="6" fill="none" stroke="#C084FC" stroke-width="1.5"/>
+              <circle cx="43" cy="22" r="6" fill="none" stroke="#C084FC" stroke-width="1.5"/>
+              <circle cx="64" cy="22" r="6" fill="none" stroke="#C084FC" stroke-width="1.5"/>
+              <circle cx="32" cy="42" r="6" fill="none" stroke="#C084FC" stroke-width="1.5"/>
+              <circle cx="54" cy="42" r="6" fill="none" stroke="#C084FC" stroke-width="1.5"/>
+              <circle cx="43" cy="62" r="7" fill="#C084FC" opacity="0.8"/>
+              <line x1="22" y1="22" x2="43" y2="62" stroke="#C084FC" stroke-width="0.5" opacity="0.4"/>
+              <line x1="64" y1="22" x2="43" y2="62" stroke="#C084FC" stroke-width="0.5" opacity="0.4"/>
+              <line x1="32" y1="42" x2="43" y2="62" stroke="#C084FC" stroke-width="0.5" opacity="0.4"/>
+              <line x1="54" y1="42" x2="43" y2="62" stroke="#C084FC" stroke-width="0.5" opacity="0.4"/>
+            </g>
+            <text x="178" y="134" fill="#C084FC" font-family="monospace" font-size="7">LLM ANALYSIS</text>
+            <g stroke="#9FFF6B" stroke-width="1" opacity="0.6">
+              <line x1="262" y1="80" x2="300" y2="80"/>
+            </g>
+            <g transform="translate(304,46)">
+              <rect width="70" height="68" rx="4" fill="#0a160d" stroke="#9FFF6B" stroke-width="1.5"/>
+              <line x1="10" y1="16" x2="60" y2="16" stroke="#9FFF6B" stroke-width="2"/>
+              <line x1="10" y1="30" x2="50" y2="30" stroke="#9FFF6B" stroke-width="1.5" opacity="0.6"/>
+              <rect x="10" y="42" width="50" height="16" rx="2" fill="none" stroke="#9FFF6B" stroke-width="1"/>
+              <text x="15" y="53" fill="#9FFF6B" font-family="monospace" font-size="6">Q2 PUBLISHED</text>
+            </g>
+            <text x="306" y="128" fill="#3D5060" font-family="monospace" font-size="7">FINDINGS</text>
+            <text x="20" y="20" fill="#8BA0B5" font-family="monospace" font-size="8">Authorship pattern detection · CCU Taiwan</text>
+          </svg>
+          <div class="proj-img-tag">BIOMEDICAL AI RESEARCH</div>
+        </div>
+        <p>Research on Generative AI's impact on scientific publishing in biomedical imaging — analyzing LLM-assisted writing patterns and implications for the research community. Published Q2.</p>
+        <div class="proj-bar"><div class="proj-bar-fill"></div></div>
+        <div class="proj-metrics">
+          <div class="metric"><strong>Q2</strong><br>Journal</div>
+          <div class="metric"><strong>CCU</strong><br>Taiwan</div>
+        </div>
+        <div class="proj-tech"><span class="tag">LLMs</span><span class="tag">Biomedical AI</span><span class="tag">HuggingFace</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications" class="section">
+  <div class="section-inner">
+    <div class="section-tag reveal">publications_patents_copyrights</div>
+    <h2 class="section-title reveal">Research <em>Output</em></h2>
+    <div class="pub-list">
+      <div class="pub-item reveal">
+        <div class="pub-badge published">Q2 PUBLISHED</div>
+        <div class="pub-body">
+          <h4>Generative AI and Scientific Authorship — A New Paradigm for Biomedical Imaging</h4>
+          <div class="pub-venue">Published Q2 Journal · National Chung Cheng University, Taiwan</div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-badge review">UNDER REVIEW</div>
+        <div class="pub-body">
+          <h4>Major Ransomware Incidents Exploiting Application-Level Vulnerabilities</h4>
+          <div class="pub-venue">Under Review · CCU Taiwan Cybersecurity Research</div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-badge submitted">SUBMITTED</div>
+        <div class="pub-body">
+          <h4>Deep Learning-Based Toolkit Inspection: Object Detection and Segmentation in Assembly Lines: Part II</h4>
+          <div class="pub-venue">Submitted · Redai Precision Tools &amp; CCU Collaboration</div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-badge progress">IN PROGRESS</div>
+        <div class="pub-body">
+          <h4>Enhancing Cybersecurity with Targeted Vulnerability Prevention</h4>
+          <div class="pub-venue">In Progress</div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-badge patent">PATENT GRANTED</div>
+        <div class="pub-body">
+          <h4>SMART SEWAGE MONITORING SYSTEM</h4>
+          <div class="pub-venue">Indian Patent · Granted 2024</div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-badge copyright">COPYRIGHT</div>
+        <div class="pub-body">
+          <h4>Detecting Illegal Drug Vendors on Telegram via Large-Scale Multimodal Data Analysis</h4>
+          <div class="pub-venue">Copyright Certificate</div>
+        </div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-badge copyright">COPYRIGHT</div>
+        <div class="pub-body">
+          <h4>Adversarially Robust Watermarking for AI-Generated Content</h4>
+          <div class="pub-venue">Copyright Certificate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="section-inner">
+    <div class="section-tag reveal">skills</div>
+    <h2 class="section-title reveal">Tech <em>Arsenal</em></h2>
+    <div class="skills-grid reveal-stagger">
+      <div class="skill-group">
+        <div class="sg-label">// AI &amp; Computer Vision</div>
+        <div class="sg-tags">
+          <span class="skill-tag core">TensorFlow</span><span class="skill-tag core">PyTorch</span>
+          <span class="skill-tag core">YOLO</span><span class="skill-tag core">OpenCV</span>
+          <span class="skill-tag core">MobileNetV2</span><span class="skill-tag">CNNs</span>
+          <span class="skill-tag">Segmentation</span><span class="skill-tag">Object Detection</span>
+          <span class="skill-tag">Feature Extraction</span><span class="skill-tag">LangChain</span>
+          <span class="skill-tag">HuggingFace</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="sg-label">// Programming &amp; Tools</div>
+        <div class="sg-tags">
+          <span class="skill-tag core">Python</span><span class="skill-tag core">Bash</span>
+          <span class="skill-tag">Java</span><span class="skill-tag">Linux</span>
+          <span class="skill-tag">Git</span><span class="skill-tag">Docker</span>
+          <span class="skill-tag">AWS</span><span class="skill-tag">Ubuntu/Kali</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="sg-label">// Cybersecurity</div>
+        <div class="sg-tags">
+          <span class="skill-tag core">OWASP ZAP</span><span class="skill-tag core">Bandit</span>
+          <span class="skill-tag">Nmap</span><span class="skill-tag">Wireshark</span>
+          <span class="skill-tag">Burp Suite</span><span class="skill-tag">Metasploit</span>
+          <span class="skill-tag">SonarQube</span><span class="skill-tag">Snyk</span>
+          <span class="skill-tag">OWASP Top 10</span><span class="skill-tag">Secure SDLC</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="sg-label">// Research &amp; Cloud</div>
+        <div class="sg-tags">
+          <span class="skill-tag core">AWS</span><span class="skill-tag">Google Scholar</span>
+          <span class="skill-tag">Technical Writing</span><span class="skill-tag">Peer Review</span>
+          <span class="skill-tag">Dataset Engineering</span><span class="skill-tag">TryHackMe</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="achievements reveal" style="margin-top:2rem;">
+      <div class="ach-label">// ACHIEVEMENTS &amp; COMPETITIONS</div>
+      <div class="ach-list">
+        <div class="ach-item"><div class="ach-badge">[ 🏆 ]</div><div>Winner — Hyperspectral Imaging Competition · National Chung Cheng University, Taiwan × Sanjivani University</div></div>
+        <div class="ach-item"><div class="ach-badge">[ 🥇 ]</div><div>Winner — IEEE Paper Presentation · Sanjivani Institute</div></div>
+        <div class="ach-item"><div class="ach-badge">[ 🎖  ]</div><div>Top 5 — Innov-era Hackathon (Aether-Cyber) · K.K Wagh Institute of Engineering Education and Research</div></div>
+        <div class="ach-item"><div class="ach-badge">[ 🤖 ]</div><div>Finalist — SBILIFE Hack-AI-Thon · Top team for AI-driven insurance solutions</div></div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="reveal" style="margin-top:2rem;">
+      <div class="section-tag" style="margin-bottom:1.25rem;">certifications</div>
+      <div class="certs-grid">
+        <div class="cert-card"><div class="cert-icon">🤖</div><div class="cert-name">Complete ML &amp; Data Science: Zero to Mastery</div><div class="cert-issuer">Zero to Mastery Academy</div></div>
+        <div class="cert-card"><div class="cert-icon">🧠</div><div class="cert-name">Full Stack Generative &amp; Agentic AI with Python</div><div class="cert-issuer">Udemy / Industry</div></div>
+        <div class="cert-card"><div class="cert-icon">🛡️</div><div class="cert-name">Learn Ethical Hacking from Scratch</div><div class="cert-issuer">Udemy · Zaid Sabih</div></div>
+        <div class="cert-card"><div class="cert-icon">🔐</div><div class="cert-name">Website Hacking / Penetration Testing</div><div class="cert-issuer">Udemy · Zaid Sabih</div></div>
+        <div class="cert-card"><div class="cert-icon">💳</div><div class="cert-name">Mastercard Cybersecurity Job Simulation</div><div class="cert-issuer">Mastercard</div></div>
+        <div class="cert-card"><div class="cert-icon">📡</div><div class="cert-name">Cybersecurity for Businesses</div><div class="cert-issuer">EC-Council</div></div>
+        <div class="cert-card"><div class="cert-icon">📊</div><div class="cert-name">Python for Data Science</div><div class="cert-issuer">NPTEL</div></div>
+        <div class="cert-card"><div class="cert-icon">☁️</div><div class="cert-name">AWS Cloud Foundation + Security Encryption</div><div class="cert-issuer">Amazon Web Services</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-tag" style="justify-content:center;margin-bottom:1rem;">contact</div>
+    <h2 class="contact-title">Let's <em>Connect</em></h2>
+    <p class="contact-sub">Open to Computer Vision / ML Engineer roles where international research depth and production deployment experience drive value.</p>
+    <div class="terminal-block">
+      <div class="terminal-bar">
+        <div class="term-dot red"></div><div class="term-dot yellow"></div><div class="term-dot green"></div>
+        <div class="terminal-bar-title">aditya@ak.obj: ~</div>
+      </div>
+      <div class="terminal-body">
+        <div class="term-line"><span class="term-prompt">$</span><span class="term-cmd">whoami</span></div>
+        <div class="term-output">aditya_kandalkar // cv_engineer · industrial_ai · published_researcher</div>
+        <div class="term-line" style="margin-top:.5rem;"><span class="term-prompt">$</span><span class="term-cmd">cat contact.json</span></div>
+        <div class="term-output" style="color:var(--text-dim);">{</div>
+        <div class="term-output">&nbsp;&nbsp;"email"&nbsp;&nbsp;&nbsp;&nbsp;: <a class="term-link" href="mailto:adikandalkar838@gmail.com">"adikandalkar838@gmail.com"</a>,</div>
+        <div class="term-output">&nbsp;&nbsp;"phone"&nbsp;&nbsp;&nbsp;&nbsp;: <a class="term-link" href="tel:+919623164561">"+91 9623164561"</a>,</div>
+        <div class="term-output">&nbsp;&nbsp;"linkedin"&nbsp;: <a class="term-link" href="https://linkedin.com" target="_blank">"linkedin.com/in/aditya-kandalkar"</a>,</div>
+        <div class="term-output">&nbsp;&nbsp;"github"&nbsp;&nbsp;&nbsp;: <a class="term-link" href="https://github.com" target="_blank">"github.com/aditya-kandalkar"</a>,</div>
+        <div class="term-output">&nbsp;&nbsp;"scholar"&nbsp;&nbsp;: <a class="term-link" href="#">"Google Scholar Profile"</a>,</div>
+        <div class="term-output">&nbsp;&nbsp;"tryhackme": <a class="term-link" href="#">"TryHackMe Profile"</a>,</div>
+        <div class="term-output">&nbsp;&nbsp;"status"&nbsp;&nbsp;&nbsp;: <span style="color:var(--accent)">"open_to_opportunities"</span></div>
+        <div class="term-output" style="color:var(--text-dim);">}</div>
+        <div class="term-line" style="margin-top:.5rem;"><span class="term-prompt">$</span><span class="term-cmd">echo "India 🇮🇳 → Taiwan 🇹🇼 → World 🌍"</span></div>
+        <div class="term-output">India 🇮🇳 → Taiwan 🇹🇼 → World 🌍 <span class="term-cursor"></span></div>
+      </div>
+    </div>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:adikandalkar838@gmail.com">
+        <div class="cl-icon">📧</div>
+        <div><div class="cl-label">Email</div><div class="cl-val">adikandalkar838@gmail.com</div></div>
+      </a>
+      <a class="contact-link" href="tel:+919623164561">
+        <div class="cl-icon">📞</div>
+        <div><div class="cl-label">Phone</div><div class="cl-val">+91 9623164561</div></div>
+      </a>
+      <a class="contact-link" href="https://linkedin.com" target="_blank">
+        <div class="cl-icon">💼</div>
+        <div><div class="cl-label">LinkedIn</div><div class="cl-val">aditya-kandalkar</div></div>
+      </a>
+      <a class="contact-link" href="https://github.com" target="_blank">
+        <div class="cl-icon">🐙</div>
+        <div><div class="cl-label">GitHub</div><div class="cl-val">aditya-kandalkar</div></div>
+      </a>
+      <a class="contact-link" href="#">
+        <div class="cl-icon">🎯</div>
+        <div><div class="cl-label">TryHackMe</div><div class="cl-val">Profile →</div></div>
+      </a>
+      <a class="contact-link" href="#">
+        <div class="cl-icon">🔬</div>
+        <div><div class="cl-label">Google Scholar</div><div class="cl-val">Research Profile →</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">[ AK.OBJ ]</div>
+  <div>Aditya Kandalkar · Maharashtra, India</div>
+  <div>CV Engineer · Industrial AI · 2025</div>
+</footer>
+
+<script>
+/* LOAD BAR */
+(function(){
+  const bar=document.getElementById('load-bar');let w=0;
+  const t=setInterval(()=>{w=Math.min(w+Math.random()*15,90);bar.style.width=w+'%';},80);
+  window.addEventListener('load',()=>{clearInterval(t);bar.style.width='100%';setTimeout(()=>bar.style.opacity='0',400);});
+})();
+
+/* CURSOR */
+(function(){
+  const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring'),trail=document.getElementById('cursor-trail');
+  if(!dot)return;
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    dot.style.left=mx+'px';dot.style.top=my+'px';
+    if(Math.random()>.6){
+      const p=document.createElement('div');
+      p.style.cssText=`position:absolute;left:${mx}px;top:${my}px;width:3px;height:3px;border-radius:50%;background:var(--accent);opacity:0.5;pointer-events:none;transform:translate(-50%,-50%);transition:opacity .6s,transform .6s;`;
+      trail.appendChild(p);requestAnimationFrame(()=>{p.style.opacity='0';p.style.transform='translate(-50%,-50%) scale(0)';});
+      setTimeout(()=>p.remove(),600);
+    }
+  });
+  document.addEventListener('mousedown',()=>dot.classList.add('clicking'));
+  document.addEventListener('mouseup',()=>dot.classList.remove('clicking'));
+  (function lerp(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lerp);})();
+  document.querySelectorAll('a,button,.skill-tag,.project-card,.cert-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('hovering'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('hovering'));
+  });
+  document.addEventListener('mouseleave',()=>{dot.style.opacity='0';ring.style.opacity='0';});
+  document.addEventListener('mouseenter',()=>{dot.style.opacity='1';ring.style.opacity='1';});
+})();
+
+/* MATRIX RAIN */
+(function(){
+  const canvas=document.getElementById('matrix-canvas'),ctx=canvas.getContext('2d');
+  let cols,drops;
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;cols=Math.floor(canvas.width/18);drops=Array(cols).fill(1);}
+  resize();window.addEventListener('resize',resize);
+  const chars='01アイウエオカキクケコABCDEF0123456789'.split('');
+  setInterval(()=>{
+    ctx.fillStyle='rgba(7,10,14,.05)';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#9FFF6B';ctx.font='13px JetBrains Mono,monospace';
+    drops.forEach((y,i)=>{ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,y*18);if(y*18>canvas.height&&Math.random()>.975)drops[i]=0;drops[i]++;});
+  },55);
+})();
+
+/* PARTICLES */
+(function(){
+  const canvas=document.getElementById('particle-canvas'),ctx=canvas.getContext('2d');
+  let W,H,particles=[],mouse={x:-9999,y:-9999};
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY+window.scrollY;});
+  class P{
+    constructor(){this.reset();}
+    reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;this.r=Math.random()*1.5+.3;this.alpha=Math.random()*.4+.1;this.color=Math.random()>.5?'159,255,107':'0,212,255';}
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      const dy=this.y-(mouse.y-window.scrollY),dx=this.x-mouse.x,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){const f=.3/d;this.vx+=dx*f;this.vy+=dy*f;}
+      this.vx*=.98;this.vy*=.98;
+      if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();
+    }
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(${this.color},${this.alpha})`;ctx.fill();}
+  }
+  for(let i=0;i<100;i++)particles.push(new P());
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110){ctx.strokeStyle=`rgba(159,255,107,${.08*(1-d/110)})`;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();}
+      }
+    }
+    particles.forEach(p=>{p.update();p.draw();});
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* DETECTION ANIMATION */
+const CLASSES=[
+  {label:'SOCKET_ORI',color:'#9FFF6B',conf:()=>(0.88+Math.random()*.10).toFixed(2)},
+  {label:'SIDE_HOLE', color:'#00D4FF',conf:()=>(0.91+Math.random()*.08).toFixed(2)},
+  {label:'DIAMETER',  color:'#FFB347',conf:()=>(0.85+Math.random()*.12).toFixed(2)},
+  {label:'DEPTH_EST', color:'#C084FC',conf:()=>(0.87+Math.random()*.11).toFixed(2)},
+  {label:'DEFECT_A',  color:'#FF6B6B',conf:()=>(0.79+Math.random()*.15).toFixed(2)},
+  {label:'TOOL_14CL', color:'#9FFF6B',conf:()=>(0.93+Math.random()*.06).toFixed(2)},
+  {label:'CLASS_6',   color:'#00D4FF',conf:()=>(0.89+Math.random()*.09).toFixed(2)},
+];
+function randB(a,b){return a+Math.random()*(b-a);}
+function spawnBox(panel){
+  const cls=CLASSES[Math.floor(Math.random()*CLASSES.length)];
+  const pw=panel.offsetWidth,ph=panel.offsetHeight;
+  const w=randB(.12,.28)*pw,h=randB(.10,.24)*ph;
+  const x=randB(.06,.82)*pw-w*.4,y=randB(.12,.78)*ph-h*.4;
+  const box=document.createElement('div');
+  box.className='det-box';
+  box.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-color:${cls.color};`;
+  const lbl=document.createElement('div');lbl.className='det-label';lbl.textContent=cls.label;
+  lbl.style.cssText=`background:${cls.color}20;color:${cls.color};border-top:1px solid ${cls.color};`;
+  const conf=document.createElement('div');conf.className='det-conf';conf.style.color=cls.color;conf.textContent=cls.conf();
+  box.appendChild(lbl);box.appendChild(conf);return box;
+}
+function runDetection(){
+  const panel=document.getElementById('detection-panel'),container=document.getElementById('detection-boxes');
+  if(!panel||!container)return;
+  for(let i=0;i<5;i++)setTimeout(()=>{const b=spawnBox(panel);container.appendChild(b);requestAnimationFrame(()=>b.classList.add('visible'));},300+i*200);
+  let fc=0,lt=performance.now();
+  (function fpsLoop(){fc++;const now=performance.now();if(now-lt>1000){const fps=(fc*1000/(now-lt)).toFixed(1);document.getElementById('fps-counter').textContent=fps+' FPS ■';document.getElementById('fps-val').textContent=Math.round(fps);fc=0;lt=now;}requestAnimationFrame(fpsLoop);})();
+  setInterval(()=>{document.getElementById('conf-val').textContent=(0.88+Math.random()*.1).toFixed(2);document.getElementById('lat-val').textContent=Math.floor(14+Math.random()*10)+'ms';document.getElementById('obj-val').textContent=Math.floor(4+Math.random()*4);},1200);
+  setInterval(()=>{
+    if(container.children.length>8){const old=container.children[0];old.style.opacity='0';setTimeout(()=>old.remove(),350);}
+    const b=spawnBox(panel);container.appendChild(b);requestAnimationFrame(()=>b.classList.add('visible'));
+    Array.from(container.querySelectorAll('.det-conf')).forEach(el=>{if(Math.random()>.6)el.textContent=Math.min(.99,parseFloat(el.textContent)+(Math.random()-.5)*.04).toFixed(2);});
+  },1800);
+}
+
+/* STAT COUNTERS */
+function startCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const target=parseInt(el.dataset.target,10);
+    const isDec=el.dataset.decimal==='true';
+    const display=isDec?v=>(v/100).toFixed(2):v=>String(Math.round(v));
+    const dur=1400,start=performance.now();
+    (function step(now){const p=Math.min((now-start)/dur,1);const e=1-Math.pow(1-p,3);el.textContent=display(target*e);if(p<1)requestAnimationFrame(step);else el.textContent=display(target);})(start);
+  });
+}
+
+/* TILT CARDS */
+function initTilt(){
+  document.querySelectorAll('.project-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const cx=(e.clientX-r.left)/r.width,cy=(e.clientY-r.top)/r.height;
+      card.style.transform=`perspective(600px) rotateX(${(cy-.5)*10}deg) rotateY(${(.5-cx)*10}deg) translateZ(6px)`;
+      card.style.setProperty('--mx',(cx*100)+'%');card.style.setProperty('--my',(cy*100)+'%');
+    });
+    card.addEventListener('mouseleave',()=>card.style.transform='');
+  });
+}
+
+/* REVEAL */
+function initReveal(){
+  const els=document.querySelectorAll('.reveal,.reveal-stagger');
+  const vh=window.innerHeight;
+  els.forEach(el=>{if(el.getBoundingClientRect().top>vh*.9)el.classList.add('pending');});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>obs.observe(el));
+}
+
+/* NAV */
+function initNav(){
+  const nav=document.getElementById('nav'),links=document.querySelectorAll('.nav-links a'),sections=document.querySelectorAll('section[id]');
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',window.scrollY>40);
+    let cur='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id;});
+    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur));
+    const el=document.documentElement,sc=el.scrollTop,sh=el.scrollHeight-el.clientHeight,pct=sh?sc/sh:0;
+    document.getElementById('scroll-ring-circle').setAttribute('stroke-dashoffset',(119.4*(1-pct)).toFixed(1));
+  },{passive:true});
+  const ham=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+  ham?.addEventListener('click',()=>mob.classList.toggle('open'));
+  mob?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mob.classList.remove('open')));
+}
+
+/* STATS OBSERVER */
+function initStats(){
+  const el=document.querySelector('.hero-stats');if(!el)return;
+  let done=false;
+  new IntersectionObserver(ent=>{if(ent[0].isIntersecting&&!done){done=true;startCounters();}},{threshold:.3}).observe(el);
+}
+
+/* BOOT */
+document.addEventListener('DOMContentLoaded',()=>{
+  initNav();
+  initReveal();
+  initStats();initTilt();runDetection();
+});
+</script>
+</body>
+</html>
